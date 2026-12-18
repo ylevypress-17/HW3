@@ -7,7 +7,7 @@ package il.ac.tau.cs.software1.riddle.c;
 public class A {
 	
 	private int k = 1;
-	private int l;
+	private static int l; // Static methods need to access this shared field.
 	
 	public A(int l) {
 		this.l=l;
@@ -21,7 +21,7 @@ public class A {
 		return l;
 	}
 
-	public int getFirst() {
+	public static int getFirst() { // B calls this as A.getFirst(), without an instance.
 		System.out.println("001");
 		return 1;
 	}
@@ -31,7 +31,7 @@ public class A {
 		return -10;
 	}
 
-	private static double getSecond() {
+	public static int getSecond() { // B needs this to be public, static, and int for j += A.getSecond().
 		System.out.println("003");
 		return 1;
 	}
@@ -41,7 +41,7 @@ public class A {
 		return l+i;
 	}
 
-	public int getThird() {
+	public static int getThird() { // B calls this as A.getThird(); static l lets it return l.
 		System.out.println("005");
 		return l;
 	}
@@ -51,7 +51,7 @@ public class A {
 		return k;
 	}
 	
-	private static int getForth() {
+	public int getForth() { // B calls this through an A instance, so it must be public and non-static.
 		System.out.println("007");
 		return getForth(0);
 	}

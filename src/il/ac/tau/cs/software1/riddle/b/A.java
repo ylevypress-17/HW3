@@ -13,15 +13,16 @@ public class A {
 	}
 
 	public static void printA(B b) {
-		/* complete */
+		// The constructor calls B's private methodC on the original b, s can be any arbitrary string. methodC prints that object's s1.
+		new B(b, "");
 	}
 
 	public void printA2() {
-		/* complete */ 
+		B.foo(b); // foo can call B's private methodD, which prints b's s2.
 	}
 
 	public static void printA3(A a) {
-		/* complete */
+		a.b.methodB(a.b); // A can access its own private field on any A object, methodB ignores its argument and prints the receiver's s3.
 	}
 	
 }
